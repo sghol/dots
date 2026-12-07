@@ -359,9 +359,8 @@ vim.lsp.config["lua_ls"] = {
 	root_markers = { { ".luarc.json", ".luarc.jsonc" }, ".git" },
 }
 
--- Python
-vim.lsp.config["pyright"] = {
-	cmd = { "pyright-langserver", "--stdio" },
+vim.lsp.config["ty"] = {
+	cmd = { "ty", "server" },
 	filetypes = { "python" },
 	root_markers = { "pyproject.toml", "setup.py", "requirements.txt" },
 }
@@ -394,5 +393,5 @@ vim.lsp.config["clangd"] = {
 	root_markers = { ".clangd", "compile_commands.json", "compile_flags.txt", ".git" },
 }
 -- lsp enable
-vim.lsp.enable({ "lua_ls", "pyright", "gopls", "ts_ls", "intelephense", "clangd" })
+vim.lsp.enable({ "lua_ls", "ty", "gopls", "ts_ls", "intelephense", "clangd" })
 vim.diagnostic.config({ virtual_text = true })
