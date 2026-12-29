@@ -65,13 +65,13 @@ window#waybar {
 }
 
 #pulseaudio {
-  color: @pink;
+  color: @magenta;
 }
 
 #language {
-  color: @yellow;
+  color: @green;
 }
 
 #bluetooth {
-  color: @green;
+  color: @gray-1;
 }

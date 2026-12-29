@@ -1,88 +1,104 @@
 {
-  "name": "bar",
-  "layer": "top",
-  "position": "top",
-  "reload_style_on_change": true,
+    "name": "bar",
+    "layer": "top",
+    "position": "top",
+    "reload_style_on_change": true,
 
-  "modules-left": [
-    "niri/workspaces",
-  ],
+    "modules-left": [
+        "niri/workspaces",
+        "niri/window"
+    ],
 
-  "modules-center": [
-    "clock",
-    "custom/weather",
-  ],
+    "modules-center": [
+        "clock",
+        "custom/weather"
+    ],
 
-  "modules-right": [
-    "network",
-    "bandwidth",
-    "pulseaudio",
-    "niri/language",
-    "bluetooth",
-  ],
+    "modules-right": [
+        "network",
+        "pulseaudio",
+        "niri/language",
+        "bluetooth"
 
-  "niri/workspaces": {
-  "format": "",
-  },
+    ],
 
-  "niri/window": {
-    "format": "{}"
-  },
-
-  "clock": {
-    "format": " {:%a %m-%d | %H:%M}"
-  },
-
-  "niri/language": {
-	"format-en": "EN",
-	"format-fa": "IR"
-  },
-
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "scroll-step": 5,
-    "format-muted": "",
-    "format-icons": {
-        "headset": "",
-        "default": ["", "", ""]
+    "niri/workspaces": {
+        "format": ""
     },
-    "on-click": "pamixer -t",
-    "on-click-right": "pavucontrol"
-  },
 
-  "network": {
-      "interval": 1,
-      "format": "{icon}",
-      "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
-      "format-disconnected": "󰖪",
-      "format-ethernet": "󰀂",
-      "format-wifi": "{icon} {bandwidthDownBytes:>3} ↓ {bandwidthUpBytes:>3} ↑",
-      "format-ethernet": "󰀂 {bandwidthDownBytes:>3} ↓ {bandwidthUpBytes:>3} ↑",
-      "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-      "tooltip-format-ethernet": "{ifname}",
-      "on-click": "networkmanager_dmenu",
-      "on-click-right": "nm-connection-editor"
-  },
+    "niri/window": {
+        "format": "{app_id}"
+    },
 
-  "custom/weather": {
-      "format": "{}°",
-      "tooltip": true,
+    "clock": {
+        "format": " {:%a %m-%d |  %H:%M}"
+    },
+
+    "niri/language": {
+        "format-en": "EN",
+        "format-fa": "IR"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "scroll-step": 5,
+        "format-muted": "",
+        "format-icons": {
+            "headset": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pamixer -t",
+        "on-click-right": "pavucontrol"
+    },
+
+    "network": {
+        "interval": 1,
+        "format": "{icon}",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-disconnected": "󰖪",
+        "format-ethernet": "󰀂",
+        "format-wifi": "{icon} {bandwidthDownBytes:>3} ↓ {bandwidthUpBytes:>3} ↑",
+        "format-ethernet": "󰀂 {bandwidthDownBytes:>3} ↓ {bandwidthUpBytes:>3} ↑",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}",
+        "on-click": "networkmanager_dmenu",
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "cpu": {
+        "interval": 1,
+        "format": " {}%",
+        "max-length": 10
+    },
+
+    "custom/weather": {
+        "format": "{}°",
+        "tooltip": true,
         "interval": 1800,
         "exec": "wttrbar",
         "return-type": "json"
-  },
-  "bluetooth": {
-    "format": "{icon}",
-    "format-connected": "{icon}",
-    "format-on": "{icon}",
-    "format-off": "{icon}",
-    "format-disabled": "{icon}",
-    "format-icons": {
-        "connected": "󰂱",
-        "on": "󰂯",
-        "off": "󰂲",
-        "disabled": "󰂲"
     },
-    "on-click": "blueman-manager",
-  },
+    "bluetooth": {
+        "format": "{icon}",
+        "format-connected": "{icon}",
+        "format-on": "{icon}",
+        "format-off": "{icon}",
+        "format-disabled": "{icon}",
+        "format-icons": {
+            "connected": "󰂱",
+            "on": "󰂯",
+            "off": "󰂲",
+            "disabled": "󰂲"
+        },
+        "on-click": "blueman-manager"
+    },
+
+    "group/right": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "pulseaudio",
+            "niri/language"
+        ]
+    }
 }
