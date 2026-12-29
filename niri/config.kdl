@@ -65,6 +65,12 @@ binds {
     // Project Pikcer
     Mod+Shift+P { spawn "sh" "-c" "exec ~/.local/bin/pp"; }
 
+    // Apps
+    Mod+B       { spawn-sh "$BROWSER"; }
+
+    // Toggle waybar
+    Mod+Shift+B { spawn "pkill" "-SIGUSR1" "waybar"; }
+
     // overviwe of the wm
     Mod+O repeat=false { toggle-overview; }
 
