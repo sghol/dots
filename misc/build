@@ -44,15 +44,12 @@ sudo make clean install
 
 # Link to important configs
 ln -s --force ~/dox/repos/dots/nvim ~/.config/nvim
-ln -s --force ~/dox/repos/dots/tmux ~/.config/tmux
 ln -s --force ~/dox/repos/dots/.xinitrc ~/.xinitrc
 ln -s --force ~/dox/repos/dots/.bashrc ~/.bashrc
 
 # Git config
 ln -s --force ~/dox/repos/dots/misc/.gitconfig ~/.gitconfig
 
-ln -s --force ~/dox/repos/dots/misc/mimeapps.list ~/.config/mimeapps.list
-ln -s --force ~/dox/repos/dots/misc/user-dirs.dirs  ~/.config/user-dirs.dirs
 ln -s --force ~/dox/repos/dots/misc/fontconfig/ ~/.config/fontconfig
 ln -s --force ~/dox/repos/dots/misc/gtk-3.0/ ~/.config/gtk-3.0
 

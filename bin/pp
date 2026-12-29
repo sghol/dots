@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -e
+
+PROJECTS_DIR="$HOME/Projects"
+TERMINAL="${TERMINAL:-kitty}"
+EDITOR="${EDITOR:-nvim}"
+
+selected=$(find "$PROJECTS_DIR" -maxdepth 1 -mindepth 1 -type d \
+  | sort \
+  | fuzzel --dmenu \
+      --prompt "> " \
+      --selection-color FFCAFFFF \
+      --selection-text-color 07080DFF \
+      --border-color FFCAFFFF) || exit 0
+
+[ -z "$selected" ] && exit 0
+
+cd "$selected" || exit 1
+
+# Activate Python venv if present
+if [ -d ".venv" ]; then
+  source .venv/bin/activate
+fi
+
+# Launch editor in terminal (inherits cwd)
+exec "$TERMINAL" -- "$EDITOR" .

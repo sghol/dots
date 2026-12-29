@@ -1,0 +1,194 @@
+// keyboard, mouse , etc
+input {
+    keyboard {
+        xkb {
+            layout "us,ir"
+            options "ctrl:nocaps,ctrl:menu_rctrl,grp:win_space_toggle"
+        }
+        repeat-delay 200
+        repeat-rate 35
+    }
+}
+
+// window options
+prefer-no-csd
+
+// bar
+spawn-at-startup "waybar"
+
+// wallpaper
+spawn-sh-at-startup "~/.local/bin/setwall"
+
+// screenshot path
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+
+
+layout {
+    gaps 16
+    focus-ring {
+        width 1
+        active-color "#8cf8f7"
+    }
+    border {
+        off
+    }
+
+    // default window width 
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+}
+
+// hotkey list pop window
+hotkey-overlay {
+    skip-at-startup
+}
+
+// rule for all windows
+window-rule {
+    geometry-corner-radius 6
+    clip-to-geometry true
+}
+
+// key bindings
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    Mod+P hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+Q repeat=false { close-window; }
+
+    // Project Pikcer
+    Mod+Shift+P { spawn "sh" "-c" "exec ~/.local/bin/pp"; }
+
+    // overviwe of the wm
+    Mod+O repeat=false { toggle-overview; }
+
+    // focus window
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
+
+    // move window
+    Mod+Shift+H     { move-column-left; }
+    Mod+Shift+J     { move-window-down; }
+    Mod+Shift+K     { move-window-up; }
+    Mod+Shift+L     { move-column-right; }
+
+    // focus first and last column
+    Mod+A { focus-column-first; }
+    Mod+E  { focus-column-last; }
+    Mod+Shift+A { move-column-to-first; }
+    Mod+Shift+E  { move-column-to-last; }
+
+    // Maximize respect gap
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Ctrl+F { expand-column-to-available-width; }
+
+    // Acuppay full respect bar
+    Mod+M { maximize-window-to-edges; }
+
+    // Cycle through widths set in preset-column-widths.
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+
+    // Cycle through heights set in preset-column-widths.
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+
+    // center a column
+    Mod+C { center-column; }
+
+    // Center all fully visible columns on screen.
+    Mod+Shift+C { center-visible-columns; }
+
+    // change column width
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+    // change column height
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    // Move the focused window between the floating and the tiling layout.
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    // works on horizantal columns
+    Mod+W { toggle-column-tabbed-display; }
+
+    // foucs down and up workspace
+    Mod+D              { focus-workspace-down; }
+    Mod+U              { focus-workspace-up; }
+
+    // move window to wokspace down and up
+    Mod+Shift+D         { move-column-to-workspace-down; }
+    Mod+Shift+U         { move-column-to-workspace-up; }
+
+    // Move workspace
+    Mod+Ctrl+D         { move-workspace-down; }
+    Mod+Ctrl+U         { move-workspace-up; }
+
+
+    // workspaces
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    // move column (window)
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    // change window postion to the column
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+
+    // Consume one window from the right to the bottom of the focused column.
+    Mod+Comma  { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+
+
+    // screen shot
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    // quit 
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+Q { quit; }
+
+    // scroll stuff
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+
+    Mod+Shift+WheelScrollDown      { focus-column-right; }
+    Mod+Shift+WheelScrollUp        { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+}

@@ -6,8 +6,6 @@ vim.opt.backup = false
 vim.opt.writebackup = false
 vim.opt.swapfile = false
 
-vim.opt.wrap = false
-vim.opt.guicursor = ""
 vim.opt.laststatus = 3
 
 -- scroll
@@ -48,6 +46,7 @@ vim.opt.termguicolors = true
 vim.opt.encoding = "utf-8"
 vim.opt.termbidi = true
 vim.opt.arabicshape = true
+vim.g.clipboard = "wl-copy"
 
 -- statusline
 vim.o.statusline = "%#StatusLineNormalMode#%{mode()}%#StatusLine# %f  %=  %y  %l:%L "
@@ -108,22 +107,6 @@ vim.my_statusline = function()
 	return mode_val .. filePath .. branch .. " %=  %y %c | %l/%L "
 end
 vim.o.statusline = "%!v:lua.vim.my_statusline()"
-
--- tabline: filename + [+] for not saved file
-vim.my_tabline = function()
-	local out, cur = {}, vim.fn.tabpagenr()
-	for i = 1, vim.fn.tabpagenr("$") do
-		local buf = vim.fn.tabpagebuflist(i)[vim.fn.tabpagewinnr(i)]
-		local name = vim.fn.fnamemodify(vim.fn.bufname(buf), ":t")
-		if name ~= "" then
-			local hl = (i == cur) and "%#TabLineSel#" or "%#TabLine#"
-			local mod = vim.fn.getbufvar(buf, "&modified") == 1 and " [+]" or ""
-			out[#out + 1] = hl .. "%" .. i .. "T " .. name .. mod .. " %T"
-		end
-	end
-	return table.concat(out) .. "%#TabLineFill#"
-end
-vim.o.tabline = "%!v:lua.vim.my_tabline()"
 
 -- ======================
 -- COMMANDS / FUNCTIONS
@@ -195,7 +178,7 @@ local function hi_under_cursor()
 end
 
 -- always insert mode for terminal buffer
-vim.api.nvim_create_autocmd("BufEnter", {
+vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
 	callback = function()
 		if vim.bo.buftype == "terminal" and vim.fn.mode() ~= "t" then
 			vim.cmd("startinsert")
@@ -247,18 +230,15 @@ vim.keymap.set("i", "jk", "<Esc>", opts)
 
 -- buffer
 vim.keymap.set("n", "<Leader>q", ":bd!<CR>", opts)
-vim.keymap.set("n", "<Leader>w", ":wa<CR>", opts)
 vim.keymap.set("n", "<Leader>c", "<C-w>c<CR>", opts)
+vim.keymap.set("n", "<Leader>w", ":w<CR>", opts)
 vim.keymap.set("n", "<Leader><Tab>", ":b#<CR>", opts)
-vim.keymap.set("t", "<C-Tab>", "<C-\\><C-n>g<Tab>", opts)
 
--- switch between tab 1, 2, 3
+-- tab navigation
+vim.keymap.set({ "i", "n" }, "<A-1>", "1gt", opts)
+vim.keymap.set({ "i", "n" }, "<A-2>", "2gt", opts)
 vim.keymap.set("t", "<A-1>", "<C-\\><C-n>1gt", opts)
 vim.keymap.set("t", "<A-2>", "<C-\\><C-n>2gt", opts)
-vim.keymap.set("t", "<A-3>", "<C-\\><C-n>3gt", opts)
-vim.keymap.set({ "n", "i" }, "<A-1>", "<ESC>1gt", opts)
-vim.keymap.set({ "n", "i" }, "<A-2>", "<ESC>2gt", opts)
-vim.keymap.set({ "n", "i" }, "<A-3>", "<ESC>3gt", opts)
 
 -- higligh search and words under cursor
 vim.keymap.set("n", "<F8>", hi_under_cursor, opts)
@@ -310,10 +290,6 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz", opts)
 vim.keymap.set("n", "<C-d>", "<C-d>zz", opts)
 vim.keymap.set("n", "n", "nzzzv", opts)
 vim.keymap.set("n", "N", "Nzzzv", opts)
-
--- inceremental word selecting
-vim.keymap.set("n", "<C-space>", "viw", opts)
-vim.keymap.set("x", "<C-space>", "e", opts)
 
 -- lsp
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)

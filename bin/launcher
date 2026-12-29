@@ -1,6 +1,0 @@
-#!/usr/bin/sh
-
-bg="#000000"
-fg="#cccccc"
-sel="#ffffff"
-dmenu_run -i -p "Apps:: " -nb $bg -nf $fg -sb $sel -sf $bg

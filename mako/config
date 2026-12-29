@@ -1,0 +1,44 @@
+# ~/.config/mako/config
+
+# Typography
+font=JetBrainsMono Nerd Font 10
+
+# Base appearance
+background-color=#14161Bee
+text-color=#E0E2EAff
+border-color=#8cf8f7ff
+border-size=2
+border-radius=8
+padding=10
+margin=8
+width=380
+height=150
+max-visible=5
+default-timeout=5000
+anchor=top-right
+layer=overlay
+
+# Progress bar
+progress-color=over #8cf8f7cc
+
+# Icons
+icons=1
+icon-path=/usr/share/icons/Tela-circle-black-dark
+max-icon-size=48
+
+ignore-timeout=0
+
+[urgency=low]
+border-color=#9b9ea4ff
+text-color=#C4C6CDff
+default-timeout=3000
+
+[urgency=normal]
+border-color=#8cf8f7ff
+default-timeout=5000
+
+[urgency=critical]
+border-color=#FFCAFFff
+background-color=#2c2e33ee
+text-color=#EEF1F8ff
+default-timeout=0

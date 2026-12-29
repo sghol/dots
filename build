@@ -27,26 +27,26 @@
 #
 #
 #
+
 # # --------------
 # # SYMLINKS
 # # --------------
-ln -s --force ~/dev/dots/nvim/ ~/.config/
-ln -s --force ~/dev/dots/qtile/ ~/.config/
-ln -s --force ~/dev/dots/.xinitrc ~/
-ln -s --force ~/dev/dots/.bashrc ~/
-ln -s --force ~/dev/dots/.gitconfig ~/
+ln -s --force ~/Projects/dots/.xinitrc ~/
+ln -s --force ~/Projects/dots/.bashrc ~/
+ln -s --force ~/Projects/dots/.gitconfig ~/
 
-ln -s --force ~/dev/dots/misc/dunst/ ~/.config/
-ln -s --force ~/dev/dots/misc/mimeapps.list ~/.config/
-ln -s --force ~/dev/dots/misc/user-dirs.dirs  ~/.config/
-ln -s --force ~/dev/dots/misc/fontconfig/ ~/.config/
-ln -s --force ~/dev/dots/misc/gtk-3.0/ ~/.config/
-ln -s --force ~/dev/dots/misc/picom/ ~/.config/
+ln -s --force ~/Projects/dots/nvim/ ~/.config/
+ln -s --force ~/Projects/dots/kitty/ ~/.config/
+ln -s --force ~/Projects/dots/i3/ ~/.config/
 
-ln -s --force ~/dev/dots/bin/setbg ~/.local/bin/
-ln -s --force ~/dev/dots/bin/shot ~/.local/bin/
-ln -s --force ~/dev/dots/bin/autostart ~/.local/bin/
-ln -s --force ~/dev/dots/bin/launcher ~/.local/bin/
-ln -s --force ~/dev/dots/bin/pf ~/.local/bin/
-ln -s --force ~/dev/dots/bin/remap ~/.local/bin/
+ln -s --force ~/Projects/dots/misc/dunst/ ~/.config/
+ln -s --force ~/Projects/dots/misc/fontconfig/ ~/.config/
+ln -s --force ~/Projects/dots/misc/gtk-3.0/ ~/.config/
+ln -s --force ~/Projects/dots/misc/picom/ ~/.config/
+
+ln -s --force ~/Projects/dots/bin/setbg.sh ~/.local/bin/
+ln -s --force ~/Projects/dots/bin/shot.sh ~/.local/bin/
+ln -s --force ~/Projects/dots/bin/autostart.sh ~/.local/bin/
+ln -s --force ~/Projects/dots/bin/pf.sh ~/.local/bin/
+ln -s --force ~/Projects/dots/bin/net_speed.sh ~/.local/bin/
 

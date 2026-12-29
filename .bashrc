@@ -86,6 +86,7 @@ export HISTCONTROL=ignoreboth:erasedups
 # ------------------
 source <(fzf --bash) 
 eval "$(zoxide init bash)"
+source /usr/share/git/completion/git-completion.bash
 
 # ------------
 # BINDS
@@ -107,3 +108,6 @@ NORMAL='\[\e[0m\]'
 
 # prompt
 PS1="[\u${RED}@${NORMAL}\h \W]\$ "
+
+# opencode
+export PATH=/home/saeed/.opencode/bin:$PATH

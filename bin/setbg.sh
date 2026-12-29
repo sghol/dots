@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 
-WALLPAPER_DIR="$HOME/pix/wallpapers"
+WALLPAPER_DIR="/home/saeed/Pictures/wallpapers"
 
 if [[ ! -d "$WALLPAPER_DIR" ]]; then
     echo "Error: Wallpaper directory not found: $WALLPAPER_DIR"

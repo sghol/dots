@@ -1,0 +1,53 @@
+# i3blocks config — mirror of the Qtile bar
+separator=false
+separator_block_width=10
+markup=pango
+
+# Check updates (Arch: needs pacman-contrib)
+[updates]
+command=checkupdates 2>/dev/null | wc -l | awk '{if ($1>0) print " " $1 " ↑ "}'
+interval=3600
+background=#A6DBFF
+color=#4f5258
+
+# Wifi / ESSID
+[wifi]
+command=iwgetid -r 2>/dev/null
+interval=5
+background=#B4F6C0
+color=#4f5258
+
+# Network speed (down/up)
+[net]
+command=~/.local/bin/net_speed.sh
+interval=1
+background=#B4F6C0
+color=#4f5258
+
+# Keyboard layout
+[keyboard]
+command=xkb-switch -p 2>/dev/null
+interval=1
+background=#EEF1F8
+color=#4f5258
+
+# Volume
+[volume]
+command=pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep -oP '\d+%' | head -1
+interval=1
+background=#FFCAFF
+color=#4f5258
+
+# Weather (matches OpenWeather, Tehran)
+[weather]
+command=curl -s "wttr.in/Ardabil?format=%c+%t"
+interval=600
+background=#8CF8F7
+color=#4f5258
+
+# Clock
+[clock]
+command=date "+%A %m-%d | %H:%M"
+interval=60
+background=#FCE094
+color=#4f5258

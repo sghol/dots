@@ -1,0 +1,77 @@
+@define-color gray-1 #EEF1F8;
+@define-color gray-3 #C4C6CD;
+@define-color gray-4 #9b9ea4;
+@define-color gray-5 #4f5258;
+@define-color gray-6 #2c2e33;
+@define-color gray-7 #14161B;
+@define-color gray-8 #07080D;
+@define-color cyan #8cf8f7;
+@define-color blue #A6DBFF;
+@define-color yellow #FCE094;
+@define-color pink #FFC0B9;
+@define-color red #590008;
+@define-color green #b4f6c0;
+@define-color magenta #FFCAFF;
+
+* {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-size: 0.875rem;
+  min-height: 0;
+}
+
+.module {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  margin: 0.25rem;
+}
+
+window#waybar {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: @gray-1;
+}
+
+#workspaces button {
+  background: @gray-4;
+  margin-right: 0.5rem;
+  border-radius: .5rem;
+  opacity: 0.8;
+}
+
+#workspaces button.focused {
+  background-color: @cyan;
+  padding: 0 1rem;
+  opacity: 1;
+}
+
+#workspaces button:last-child {
+  margin-right: 0;
+}
+
+#clock {
+  color: @magenta;
+}
+
+#custom-weather {
+  color: @green;   /* or whatever color you want */
+}
+
+#network {
+  color: @blue;
+}
+
+#pulseaudio {
+  color: @pink;
+}
+
+#language {
+  color: @yellow;
+}
+
+#bluetooth {
+  color: @green;
+}
