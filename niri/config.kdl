@@ -22,8 +22,6 @@ spawn-sh-at-startup "~/.local/bin/setwall"
 // screenshot path
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
-
-
 layout {
     gaps 16
     focus-ring {
@@ -36,13 +34,20 @@ layout {
 
     // default window width 
     preset-column-widths {
-        proportion 0.33333
+        proportion 0.25
         proportion 0.5
-        proportion 0.66667
+        proportion 0.75
     }
 
     default-column-width { proportion 0.5; }
+    shadow {
+        off 
+    }
 }
+
+// animations {
+//     off 
+// }
 
 // hotkey list pop window
 hotkey-overlay {
@@ -53,6 +58,21 @@ hotkey-overlay {
 window-rule {
     geometry-corner-radius 6
     clip-to-geometry true
+}
+
+window-rule {
+    match app-id="^firefox$"
+    open-maximized true
+}
+
+window-rule {
+    match app-id="lantern"
+    default-column-width { proportion 0.25; }
+}
+
+window-rule {
+    match app-id="^firefox$" title="^Picture-in-Picture$"
+    open-floating true
 }
 
 // key bindings
@@ -115,12 +135,12 @@ binds {
     Mod+Shift+C { center-visible-columns; }
 
     // change column width
-    Mod+Minus { set-column-width "-10%"; }
-    Mod+Equal { set-column-width "+10%"; }
+    Mod+Minus { set-column-width "-5%"; }
+    Mod+Equal { set-column-width "+5%"; }
 
     // change column height
-    Mod+Shift+Minus { set-window-height "-10%"; }
-    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+Shift+Minus { set-window-height "-5%"; }
+    Mod+Shift+Equal { set-window-height "+5%"; }
 
     // Move the focused window between the floating and the tiling layout.
     Mod+V       { toggle-window-floating; }
@@ -140,7 +160,6 @@ binds {
     // Move workspace
     Mod+Ctrl+D         { move-workspace-down; }
     Mod+Ctrl+U         { move-workspace-up; }
-
 
     // workspaces
     Mod+1 { focus-workspace 1; }
@@ -172,11 +191,14 @@ binds {
     Mod+Comma  { consume-window-into-column; }
     Mod+Period { expel-window-from-column; }
 
+    // Region screen shot with annotation
+    Mod+Print { spawn-sh "grim -g \"$(slurp)\" - | satty -f - --copy-command wl-copy"; }
 
-    // screen shot
+    // built-screen shot
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+
 
     // quit 
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }

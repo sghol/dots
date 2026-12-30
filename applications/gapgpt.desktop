@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=GapGPT
+Comment=AI Chat Client
+Exec=/home/saeed/.local/bin/GapGPT --ozone-platform=x11
+Icon=/home/saeed/.local/share/applications/gapgpt.png
+Terminal=false
+Type=Application
+Categories=Network;Chat;Utility;
+StartupNotify=true
+StartupWMClass=GapGPT

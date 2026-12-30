@@ -114,7 +114,7 @@ vim.o.statusline = "%!v:lua.vim.my_statusline()"
 -- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank({ higroup = "YankHighlight", timeout = 150 })
+		vim.hl.hl_op({ higroup = "YankHighlight", timeout = 150 })
 	end,
 })
 

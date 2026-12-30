@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=opencode
+Comment=Opencode AI
+Exec=/home/saeed/.local/bin/opencode
+Icon=/home/saeed/.local/share/icons/applications/opencode.png
+Terminal=false
+Type=Application
+Categories=Network;Chat;Utility;
+StartupNotify=true
+StartupWMClass=GapGPT
